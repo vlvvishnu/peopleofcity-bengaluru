@@ -1,0 +1,9 @@
+name: Feature request
+description: Something the foundation should have
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: The idea, description: "What should be possible, and why it makes the city better to walk through." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How it could look or work }
