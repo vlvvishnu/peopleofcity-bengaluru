@@ -114,17 +114,17 @@ function Exterior({ scene }: { scene: number }) {
     <Box s={[30, 0.22, 30]} p={[0, -0.12, 0]} c="#9AA38B" />
     <Box s={[18, 0.16, 8]} p={[0, 0, 9]} c="#555B60" />
     <Box s={[12, 0.12, 5]} p={[0, 0.08, 5]} c="#B6AD9A" />
-    <Box s={[11, 7, 5]} p={[0, 3.5, -3]} c="#D7C9B1" radius={0.15} />
-    <Box s={[11.5, 0.35, 5.4]} p={[0, 7.15, -3]} c="#A47A54" />
-    {[ -3.6, -1.2, 1.2, 3.6 ].map((x) => [1.8, 4.8].map(y => <Box key={x + ':' + y} s={[1.45, 1.55, 0.12]} p={[x, y, -0.42]} c="#83A9B7" />))}
-    <Box s={[4.2, 0.7, 0.18]} p={[0, 6.1, -0.36]} c="#8A6748" />
-    <Html position={[0, 6.1, -0.18]} center distanceFactor={14}><div className="museum-building-sign">SAFAL PARK <small>CO-OPERATIVE HOUSING SOCIETY</small></div></Html>
+    <Box s={[11, 12, 5]} p={[0, 6, -3]} c="#D7C9B1" radius={0.15} />
+    <Box s={[11.5, 0.35, 5.4]} p={[0, 12.15, -3]} c="#A47A54" />
+    {[ -3.6, -1.2, 1.2, 3.6 ].map((x) => [1.8, 4.8, 7.8, 10.5].map(y => <Box key={x + ':' + y} s={[1.45, 1.55, 0.12]} p={[x, y, -0.42]} c="#83A9B7" />))}
+    <Box s={[4.2, 0.7, 0.18]} p={[0, 10.8, -0.36]} c="#8A6748" />
+    <Html position={[0, 10.8, -0.18]} center distanceFactor={14}><div className="museum-building-sign">SAFAL PARK <small>CO-OPERATIVE HOUSING SOCIETY</small></div></Html>
     <Box s={[1.6, 2.5, 0.18]} p={[-3.7, 1.25, -0.25]} c="#574E45" />
     <Box s={[1.6, 2.5, 0.18]} p={[3.7, 1.25, -0.25]} c="#574E45" />
     <Box s={[0.16, 3, 0.2]} p={[-4.55, 1.5, -0.2]} c="#5D6A67" />
     <Box s={[0.16, 3, 0.2]} p={[4.55, 1.5, -0.2]} c="#5D6A67" />
     {Array.from({ length: 5 }, (_, i) => <group key={i} position={[-8 + i * 4, 0, -7]}><Cyl rt={0.12} rb={0.18} h={1.7} p={[0, 0.85, 0]} c="#72563D" /><Cyl rt={0.9} rb={1.05} h={1.25} p={[0, 2.1, 0]} c="#527A55" /></group>)}
-    {scene <= 1 && <Car position={[5.7, 0, 5.2]} />}
+    {scene === 1 && <group><Box s={[5.5, 0.08, 8]} p={[5.7, 0.06, 2.2]} c="#686B69" /><Box s={[8.5, 0.08, 3.5]} p={[2.2, 0.06, 6.8]} c="#686B69" />{[-0.9, 0.9].map(x => <Box key={x} s={[0.08, 0.03, 3.2]} p={[5.7 + x, 0.12, 2.2]} c="#E9D6A8" shadow={false} />)}<Car position={[5.7, 0, 2.1]} /></group>}{scene === 0 && <Car position={[5.7, 0, 5.2]} />}
   </group>
 }
 
@@ -192,7 +192,7 @@ function StoryWorld({ scene }: { scene: number }) {
       <Box s={[2.3, 2.5, 0.2]} p={[0, 1.25, -4.35]} c="#6A4B37" />
       <Html position={[0, 2.3, -4.2]} center distanceFactor={8}><div className="museum-c301">C301 · HOME</div></Html>
     </group>}
-    {scene === 4 ? <group position={[0, 0, -1]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group> : <group position={[0, 0, scene === 6 ? -5.7 : 2.2]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group>}
+    {scene === 4 ? <group position={[0, 0, -1]} scale={[0.72, 1, 1]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group> : <group position={[0, 0, scene === 6 ? -5.7 : 2.2]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group>}
   </>
 }
 
