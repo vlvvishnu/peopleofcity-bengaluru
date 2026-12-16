@@ -137,7 +137,7 @@ function Interior({ scene }: { scene: number }) {
     <Box s={[14, 3.2, 0.18]} p={[0, 1.5, 6.9]} c="#E5DDD0" />
     <Box s={[1.1, 2.6, 0.15]} p={[-4.5, 1.3, -5.4]} c="#A67D59" />
     <Box s={[1.1, 2.6, 0.15]} p={[4.5, 1.3, -5.4]} c="#A67D59" />
-    <LiftDoors scene={scene} />
+    {scene !== 4 && <LiftDoors scene={scene} />}
     {scene >= 2 && <group position={[0, 0, 0.5]}>
       <Box s={[0.7, 0.18, 0.5]} p={[-2.4, 0.95, 1.8]} c="#705640" />
       <Box s={[0.7, 0.18, 0.5]} p={[2.4, 0.95, 1.8]} c="#705640" />
@@ -184,7 +184,6 @@ function StoryWorld({ scene }: { scene: number }) {
       <Box s={[0.15, 2.8, 4.2]} p={[2.1, 1.4, -0.7]} c="#737F89" />
       <Box s={[4.2, 0.15, 4.2]} p={[0, 2.8, -0.7]} c="#B9C2CA" />
       <LiftDoors scene={scene} />
-      <Html position={[0, 2.7, 0.2]} center distanceFactor={7}><div className="museum-floor-indicator">G · 1 · 2 · 3</div></Html>
     </group>}
     {scene === 5 && <LiftDoors scene={scene} />}
     {scene === 6 && <group position={[0, 0, -3]}>
