@@ -6,7 +6,7 @@ import { Html } from '@react-three/drei'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
 import { Avatar, type AvatarState } from '@/game/characters/Avatar'
-import { Box, Cyl, Door } from '@/game/world/kit'
+import { Box, Cyl } from '@/game/world/kit'
 import './museum.css'
 
 type Vec3 = [number, number, number]
@@ -77,7 +77,6 @@ function Car({ position = [0, 0, 0] as Vec3 }: { position?: Vec3 }) {
 function LiftDoors({ scene }: { scene: number }) {
   const left = useRef<THREE.Group>(null!)
   const right = useRef<THREE.Group>(null!)
-  const { camera } = useThree()
   useFrame((_, dt) => {
     const open = scene === 3 || scene === 5 || scene === 6 ? 0.9 : scene === 4 ? 0 : 0.82
     if (left.current) left.current.position.x = THREE.MathUtils.damp(left.current.position.x, -open, 4, dt)
@@ -93,10 +92,21 @@ function LiftDoors({ scene }: { scene: number }) {
     </group>
     <Box s={[0.18, 2.9, 0.2]} p={[-1.55, 1.45, 0.1]} c="#6E7884" />
     <Box s={[0.18, 2.9, 0.2]} p={[1.55, 1.45, 0.1]} c="#6E7884" />
-    <Html position={[0, 3.1, 0.22]} center distanceFactor={8}>
-      <div className="museum-floor-indicator">{scene === 4 ? '▲  3' : scene >= 5 ? '3' : 'G'}</div>
-    </Html>
+    <FloorIndicator scene={scene} />
   </group>
+}
+
+function FloorIndicator({ scene }: { scene: number }) {
+  const label = useRef<HTMLDivElement>(null)
+  const started = useRef(0)
+  useEffect(() => { started.current = performance.now() }, [scene])
+  useFrame(() => {
+    if (!label.current) return
+    const elapsed = (performance.now() - started.current) / 1000
+    const floor = scene === 4 ? (elapsed < 0.8 ? 'G' : elapsed < 1.6 ? '1' : elapsed < 2.4 ? '2' : '3') : scene >= 5 ? '3' : 'G'
+    label.current.textContent = scene === 4 ? '▲  ' + floor : floor
+  })
+  return <Html position={[0, 3.1, 0.22]} center distanceFactor={8}><div ref={label} className="museum-floor-indicator">G</div></Html>
 }
 
 function Exterior({ scene }: { scene: number }) {
@@ -182,7 +192,7 @@ function StoryWorld({ scene }: { scene: number }) {
       <Box s={[2.3, 2.5, 0.2]} p={[0, 1.25, -4.35]} c="#6A4B37" />
       <Html position={[0, 2.3, -4.2]} center distanceFactor={8}><div className="museum-c301">C301 · HOME</div></Html>
     </group>}
-    {scene === 0 || scene === 1 ? <group position={[0, 0, 2.2]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group> : scene === 4 ? null : <group position={[0, 0, 2.2]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group>}
+    {scene === 4 ? <group position={[0, 0, -1]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group> : <group position={[0, 0, scene === 6 ? -5.7 : 2.2]}>{PEOPLE.map((p, i) => <FamilyCharacter key={p.id} person={p} scene={scene} index={i} />)}</group>}
   </>
 }
 
