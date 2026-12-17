@@ -13,22 +13,25 @@ type Vec3 = [number, number, number]
 type PersonSpec = { id: string; name: string; role: string; character: string; color: string; start: Vec3; end: Vec3 }
 
 const PEOPLE: PersonSpec[] = [
-  { id: 'hari', name: 'HARI', role: 'Welcoming everyone', character: 'investor', color: '#355C7D', start: [-2.6, 0, 1.8], end: [-2.3, 0, 0.2] },
-  { id: 'latha', name: 'LATHA', role: 'The heart of the family', character: 'creative:f', color: '#E56A32', start: [-1.5, 0, 1.8], end: [-1.3, 0, 0.2] },
-  { id: 'sabari', name: 'SABARI', role: 'Brother', character: 'maker', color: '#D6A43B', start: [-0.4, 0, 1.8], end: [-0.3, 0, 0.2] },
-  { id: 'vishnu', name: 'VISHNU', role: 'The storyteller', character: 'developer', color: '#238A76', start: [0.6, 0, 1.8], end: [0.5, 0, 0.2] },
-  { id: 'lakshmi', name: 'LAKSHMI', role: 'The person bringing us together', character: 'designer:f', color: '#8A5B9C', start: [1.6, 0, 1.8], end: [1.5, 0, 0.2] },
-  { id: 'lakshana', name: 'LAKSHANA', role: 'Little sunshine', character: 'hero', color: '#E5A94D', start: [2.5, 0, 1.8], end: [2.4, 0, 0.2] },
+  // Visiting family: Venkatesan, Latha (orange saree), and Vishnu.
+  { id: 'venkatesan', name: 'VENKATESAN', role: 'Visiting · grey shirt and white veshti', character: 'investor:m', color: '#858B91', start: [-2.4, 0, 1.8], end: [-2.2, 0, 0.2] },
+  { id: 'visiting-latha', name: 'LATHA', role: 'Visiting · orange saree', character: 'creative:f', color: '#E56A32', start: [-1.2, 0, 1.8], end: [-1.1, 0, 0.2] },
+  { id: 'vishnu', name: 'VISHNU', role: 'Arriving with Venkatesan and Latha', character: 'developer:m', color: '#238A76', start: [0, 0, 1.8], end: [0, 0, 0.2] },
+  // Hosts at C301: Hari, Latha (brown outfit), and Sabarish. Lakshmi joins them.
+  { id: 'hari', name: 'HARI', role: 'Welcoming the family · navy shirt', character: 'pm:m', color: '#355C7D', start: [-2.5, 0, -1.6], end: [-2.1, 0, -0.2] },
+  { id: 'host-latha', name: 'LATHA', role: 'Host · brown outfit', character: 'designer:f', color: '#795B46', start: [-1.2, 0, -1.6], end: [-1.0, 0, -0.2] },
+  { id: 'sabarish', name: 'SABARISH', role: 'Host · checked shirt', character: 'maker:m', color: '#D6A43B', start: [0.1, 0, -1.6], end: [0.1, 0, -0.2] },
+  { id: 'lakshmi', name: 'LAKSHMI', role: 'The person everyone has come to meet', character: 'founder:f', color: '#8A5B9C', start: [1.6, 0, -1.6], end: [1.5, 0, -0.2] },
 ]
 
 const SCENES = [
-  { title: 'The journey begins', place: 'NERUL EAST · NAVI MUMBAI', copy: 'A familiar road. A familiar place. A day that would become a memory.', camera: [11, 7, 15] as Vec3, target: [0, 2, 0] as Vec3 },
+  { title: 'The journey begins', place: 'NERUL EAST · NAVI MUMBAI', copy: 'Venkatesan, Latha and Vishnu are on their way to meet Hari, Latha, Sabarish and Lakshmi.', camera: [11, 7, 15] as Vec3, target: [0, 2, 0] as Vec3 },
   { title: 'Safal Park', place: 'THE ARRIVAL', copy: 'We turn into the L-shaped entrance. The parking area opens on the right.', camera: [10, 6, 11] as Vec3, target: [0, 1.5, 0] as Vec3 },
   { title: 'Inside the building', place: 'GROUND FLOOR · LOBBY', copy: 'Through the entrance, into the lobby. The lift is just ahead.', camera: [7, 4.5, 8] as Vec3, target: [0, 1.5, 0] as Vec3 },
-  { title: 'A moment before', place: 'WAITING FOR THE LIFT', copy: 'Everyone gathers near the lift. There is a little excitement in the air.', camera: [5, 3.4, 7] as Vec3, target: [0, 1.3, 0] as Vec3 },
+  { title: 'A moment before', place: 'WAITING FOR THE LIFT', copy: 'Venkatesan, Latha and Vishnu head up together to meet the family at C301.', camera: [5, 3.4, 7] as Vec3, target: [0, 1.3, 0] as Vec3 },
   { title: 'Going up', place: 'GROUND → THIRD FLOOR', copy: 'The doors close. The floor indicator moves: G · 1 · 2 · 3.', camera: [0, 2.4, 5.8] as Vec3, target: [0, 1.4, 0] as Vec3 },
-  { title: 'The third floor', place: 'THIRD-FLOOR CORRIDOR', copy: 'The doors open. We step out and walk down the corridor to C301.', camera: [7, 3.2, 8] as Vec3, target: [0, 1.3, 0] as Vec3 },
-  { title: 'The meeting', place: 'APARTMENT C301', copy: 'Hari, Latha and Sabari’s family meet Lakshmi’s family. A moment to keep.', camera: [8, 4.8, 9] as Vec3, target: [0, 1.4, 0] as Vec3 },
+  { title: 'The third floor', place: 'THIRD-FLOOR CORRIDOR', copy: 'The lift opens on the third floor. The family walks out and turns right, past the first gate, towards C301.', camera: [7, 3.2, 8] as Vec3, target: [0, 1.3, 0] as Vec3 },
+  { title: 'The meeting', place: 'APARTMENT C301', copy: 'Venkatesan, Latha and Vishnu are welcomed by Hari, Latha and Sabarish. Then they meet Lakshmi. A moment to keep.', camera: [8, 4.8, 9] as Vec3, target: [0, 1.4, 0] as Vec3 },
 ]
 
 function FamilyCharacter({ person, scene, index }: { person: PersonSpec; scene: number; index: number }) {
@@ -44,8 +47,8 @@ function FamilyCharacter({ person, scene, index }: { person: PersonSpec; scene: 
     const t = scene === 1 ? 0.35 : scene === 2 ? 0.7 : scene === 5 ? 1 : scene === 6 ? 1 : 0
     const goal = from.clone().lerp(to, walkScene ? t : scene === 6 ? 0.72 : 0)
     if (root.current) {
-      root.current.position.x = THREE.MathUtils.damp(root.current.position.x, goal.x + (scene === 6 ? (index - 2.5) * 0.16 : 0), 2.4, dt)
-      root.current.position.z = THREE.MathUtils.damp(root.current.position.z, goal.z + (scene === 6 ? -0.25 : 0), 2.4, dt)
+      root.current.position.x = THREE.MathUtils.damp(root.current.position.x, goal.x + (scene === 6 ? (index - 3.5) * 0.16 : 0), 2.4, dt)
+      root.current.position.z = THREE.MathUtils.damp(root.current.position.z, goal.z + (scene === 6 ? (index < 3 ? 0.45 : -0.45) : 0), 2.4, dt)
       root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, scene === 6 ? Math.PI * 0.12 : Math.PI, 3, dt)
     }
     const moving = walkScene && t > 0 && t < 1
